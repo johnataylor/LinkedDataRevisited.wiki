@@ -8,11 +8,11 @@ Here is a web service that does just that:
 
     curl -X POST -F "file1=@Book5.json" -F "file2=@Book6.json" http://transformwebapplication.azurewebsites.net/merge
 
-And if you want some test data you can grab some files from here, just make sure to translate them into JSON-LD first using the translation service:
+And if you want some test data you can grab some files from here. (Just remember to translate them into JSON-LD first using the translation service described under the XML 2 JSON section.)
 
     https://gist.github.com/johnataylor/7e84a230b6dbb1755236
 
-But the interesting thing here is that this service is completely generic, you can send it any set of JSON-LD documents you like and it will combine them and return you the result. It takes the context and framing type from the first document in the post.
+The interesting thing here is that this service is completely generic, you can send it any set of JSON-LD documents you like and it will combine them and return you the result. It takes the context and framing type from the first document in the post. (It might be nice to make them optional parameters on the request.)
  
 
   
