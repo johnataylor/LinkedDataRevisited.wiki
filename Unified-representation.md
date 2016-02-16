@@ -1,12 +1,12 @@
 Even when we have data in XML we still have multiple different way for that data to be represented in the XML. Perhaps we should stop obsessing over the format and start focusing more on the concepts. Here is the same book, but expressed in a very different peice of XML.
 
     <?xml version="1.0" encoding="utf-8" ?>
-    <book xmlns="http://schemas.example.org/alt/library" 
-          isbn="978-0-12-385965-5"
-          title="Semantic Web for the working ontologist: effective modeling in RDFS and OWL" >
-      <author name="Allemang, Dean" />
-      <author name="Hendler, Jim" />
-      <published by="Morgan Kaufmann" in="2011" />
+    <book xmlns="http://schemas.example.org/alt/library"
+          isbn="1-55860-190-2"
+          title="Transaction Processing: Concepts and Techniques">
+      <author name="Jim Gray" />
+      <author name="Andreas Reuter" />
+      <publisher by="Morgan Kaufmann" on="1993" />
     </book>
 
 The developer who came up with this XML clearly favored the more compact representation that can be had with using attributes but the net effect is really only that this XML snippet is just different, equally valid perhaps, but different all the same. And of course, we would really like to understand that these two peices of XML are actually talking about the same thing. So what we need to do then is normalize. And rather than picking a winner between these two formats instead we are going to focus on the concepts, the real semantics, in the data - and that means translating this XML into RDF. Here is the transformation:
