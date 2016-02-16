@@ -106,6 +106,8 @@ The code we use to do this transformation is all built out of Open-Source compon
 
     curl -X POST -T Book1.xml -o Book1.json http://transformwebapplication.azurewebsites.net/xml2json/808c53661b5efcca185d/Book.xslt/BookContext.json/Book
 
-The raw sample XML is contained in the following gist [Sample XML](https://gist.github.com/johnataylor/7e84a230b6dbb1755236)
+The various XSLT transforms are contained in the following public gist [Metadata Repository](https://gist.github.com/johnataylor/808c53661b5efcca185d) and the service fetches the appropriate transform from there.
 
-The various XSLT transforms are contained in the following gist [Metadata Repository](https://gist.github.com/johnataylor/808c53661b5efcca185d)
+There is absolutely nothing special about this gist, in fact you can create your own gist with your own transforms. You just need to specify github's unique identifier for your gist in this request and the service will go and fetch the transform you ask it to from there.
+
+My raw sample XML is also contained in the following gist [Sample XML](https://gist.github.com/johnataylor/7e84a230b6dbb1755236) though this was just a handy place to store it. The service doesn't access this gist.
