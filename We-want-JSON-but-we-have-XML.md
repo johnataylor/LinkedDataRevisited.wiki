@@ -98,11 +98,10 @@ Anyhow, we said we were going to create JSON. Well as it turns out, we are just 
 
 Generally code that deals with JSON is very good at ignoring what it doesn't understand and so we shouldn't be concerned about the various "@" properties; they are mainly there just to help disambiguate. Interestingly because they are there there was no accidental information loss from the original XML: we could easily reverse the process and create the XML we started with if we so desired.  
 
-The code we use to do this transformation is all built out of Open-Source components. However, if you just want to give it a try, I've set up a service that does the work. Just save the original XML into a file called "Book1.xml" and then you can use the following command line:
+The code we use to do this transformation is all built out of Open-Source components. However, if you just want to give it a try, I've set up a service that does the work. The code for that service is here [TransformWebApplication](https://github.com/johnataylor/LinkedDataRevisited/tree/master/TransformWebApplication). Just save the original XML into a file called "Book1.xml" and then you can use the following command line:
 
     curl -X POST -T Book1.xml -o Book1.json http://transformwebapplication.azurewebsites.net/xml2json/808c53661b5efcca185d/Book.xslt/BookContext.json/Book
 
 The raw sample XML is contained in the following gist [Sample XML](https://gist.github.com/johnataylor/7e84a230b6dbb1755236)
 
 The various XSLT transforms are contained in the following gist [Metadata Repository](https://gist.github.com/johnataylor/808c53661b5efcca185d)
-
