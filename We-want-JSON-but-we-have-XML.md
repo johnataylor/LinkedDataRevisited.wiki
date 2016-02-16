@@ -68,24 +68,24 @@ Looking past the slightly weird syntax of XSLT we should note that there is some
 Anyhow, we said we were going to create JSON. Well as it turns out, we are just about there already. That is, now we have an RDFXML document we can load it into a RDF graph object and then just save it right out again, only this time, telling the system to save it as JSON. The only addition step we might need is to give that final process some hints so we can precisely control the final space the JSON takes. We do this by defining a JSON-LD context. This context can actually be of benefit to various agents that might like to process this JSON so its a good idea to keep it attached to the JSON we will produce, there are various ways to do this, but perhaps the simplest place to start is to just include it in the JSON under a special property that goes by the name of "@context". Here is the resulting JSON:
 
     {
-      "@id": "http://example.org/book/978-0-12-385965-5.json",
+      "@id": "http://example.org/book/1-55860-190-2.json",
       "@type": "Book",
       "authors": [
         {
-          "@id": "http://example.org/book/author/Allemang,%20Dean.json",
+          "@id": "http://example.org/book/author/Jim%20Gray.json",
           "@type": "Author",
-          "name": "Allemang, Dean"
+          "name": "Jim Gray"
         },
         {
-          "@id": "http://example.org/book/author/Hendler,%20Jim.json",
+          "@id": "http://example.org/book/author/Andreas%20Reuter.json",
           "@type": "Author",
-          "name": "Hendler, Jim"
+          "name": "Andreas Reuter"
         }
       ],
-      "isbn": "978-0-12-385965-5",
-      "published": "2011",
+      "isbn": "1-55860-190-2",
+      "published": "1993",
       "publisher": "Morgan Kaufmann",
-      "title": "Semantic Web for the working ontologist: effective modeling in RDFS and OWL",
+      "title": "Transaction Processing: Concepts and Techniques",
       "@context": {
         "@vocab": "http://schemas.example.org/library#",
         "authors": {
