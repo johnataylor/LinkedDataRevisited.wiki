@@ -2,7 +2,7 @@ Welcome to the LinkedDataRevisited wiki!
 
 Resources
 
-* [We want JSON but we have XML](/johnataylor/LinkedDataRevisited/wiki/We-want-JSON-but-we-have-XML)
+* [XML 2 JSON](/johnataylor/LinkedDataRevisited/wiki/XML-2-JSON)
 
 * [Unified representation](/johnataylor/LinkedDataRevisited/wiki/Unified-representation)
 
