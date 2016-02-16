@@ -1,6 +1,6 @@
 Welcome to the LinkedDataRevisited wiki!
 
-Resources
+##Resources
 
 * [XML 2 JSON](/johnataylor/LinkedDataRevisited/wiki/XML-2-JSON)
 
