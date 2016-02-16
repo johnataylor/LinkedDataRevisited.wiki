@@ -12,4 +12,4 @@ Welcome to the LinkedDataRevisited wiki!
 
 * [Architectural Considerations](/johnataylor/LinkedDataRevisited/wiki/Architectural-Considerations)
 
-* [Rules and Business Process Automation](/johnataylor/LinkedDataRevisited/wiki/Rules-and-Business-Process-Automation)
+* [Rules and Workflow](/johnataylor/LinkedDataRevisited/wiki/Rules-and-Business-Process-Automation)
