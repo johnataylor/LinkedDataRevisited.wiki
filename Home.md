@@ -11,3 +11,5 @@ Resources
 * [Merging](/johnataylor/LinkedDataRevisited/wiki/Merging)
 
 * [Architectural Considerations](/johnataylor/LinkedDataRevisited/wiki/Architectural-Considerations)
+
+* [Rules and Business Process Automation](/johnataylor/LinkedDataRevisited/wiki/Rules-and-Business-Process-Automation)
