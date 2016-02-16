@@ -1,5 +1,7 @@
 Welcome to the LinkedDataRevisited wiki!
 
-[We want JSON but we have XML](/johnataylor/LinkedDataRevisited/wiki/We-want-JSON-but-we-have-XML)
+Resources
 
-[Merging](/johnataylor/LinkedDataRevisited/wiki/Merging)
+* [We want JSON but we have XML](/johnataylor/LinkedDataRevisited/wiki/We-want-JSON-but-we-have-XML)
+
+* [Merging](/johnataylor/LinkedDataRevisited/wiki/Merging)
