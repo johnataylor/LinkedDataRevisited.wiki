@@ -6,4 +6,6 @@ Resources
 
 * [Unified representation](/johnataylor/LinkedDataRevisited/wiki/Unified-representation)
 
+* [Namespaces and Vocabulary](/johnataylor/LinkedDataRevisited/wiki/Namespaces-and-Vocabulary)
+
 * [Merging](/johnataylor/LinkedDataRevisited/wiki/Merging)
