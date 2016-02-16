@@ -2,14 +2,14 @@ Imagine we start with the following XML that describes one of the books we have 
 
     <?xml version="1.0" encoding="utf-8" ?>
       <book xmlns="http://schemas.example.org/library">
-        <title>Semantic Web for the working ontologist: effective modeling in RDFS and OWL</title>
-        <authors>
-          <author>Allemang, Dean</author>
-          <author>Hendler, Jim</author>
-        </authors>
-        <isbn>978-0-12-385965-5</isbn>
-        <publisher>Morgan Kaufmann</publisher>
-        <published>2011</published>
+      <title>Transaction Processing: Concepts and Techniques</title>
+      <authors>
+        <author>Jim Gray</author>
+        <author>Andreas Reuter</author>
+      </authors>
+      <isbn>1-55860-190-2</isbn>
+      <publisher>Morgan Kaufmann</publisher>
+      <published>1993</published>
     </book>
 
 It's great that we have this data in a structured format, however, sadly, it's the wrong format, because we need JSON. JSON is a natural choice because, firstly, we need to make it available to our Web programmers who would like to consume it in JavaScript running in the Web browser. And secondly we will undoubtedly have another group within our organization that wants to apply some big-data style analytics. And this group will have recently adopted JSON as their favored data format because they have found that it works best with the various server-side scripting technologies they make heavy use of.
