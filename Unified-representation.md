@@ -73,4 +73,5 @@ And, of course, you can give this one a try to:
 
 Note that the XSLT we are using here has changed.
 
-Incidentally the identifier 808c5361b5efcca185d in the URL we just used is simply a reference to the gist [Metadata Repository](https://gist.github.com/johnataylor/808c53661b5efcca185d)
+Incidentally the identifier 808c5361b5efcca185d in the URL we just used is simply a reference to the gist [Metadata Repository](https://gist.github.com/johnataylor/808c53661b5efcca185d). The service running in Azure is completely stateless and is just reading the files from the gist we specify in the request. Feel free to setup your own gist and specify that in the request.
+ 
