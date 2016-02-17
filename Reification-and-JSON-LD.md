@@ -33,6 +33,12 @@ This approach is a much better fit for JSON. And it is arguably a better, more a
       }
     }
 
+In reality we would probably add a JSON-LD context to this that specified both "production" and "stars" as containers. Once we have done that they will always be rendered in the JSON as arrays even if there is a single property. This is important because it simplifies code that might deal with this as regular JSON.
+
+The approach we took here was really just a matter of adding an extra level of indirection. We took the same approach in the NuGet metadata repository.
+
+(Add example of the NuGet Registration / Catalog entry relationship.)
+
 
 
 
