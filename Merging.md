@@ -10,7 +10,7 @@ Here is a web service that does just that:
 
     curl -X POST -F "file1=@Book5.json" -F "file2=@Book6.json" http://transformwebapplication.azurewebsites.net/merge
 
-And if you want some test data you can grab some files from here. (Just remember to translate them into JSON-LD first using the translation service described under the XML 2 JSON section.)
+And if you want some test data you can grab some files from here. (Just remember to translate them into JSON-LD first using the translation service described under the [XML 2 JSON](/johnataylor/LinkedDataRevisited/wiki/XML-2-JSON) section.)
 
     https://gist.github.com/johnataylor/7e84a230b6dbb1755236
 
