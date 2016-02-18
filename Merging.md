@@ -16,5 +16,7 @@ And if you want some test data you can grab some files from here. (Just remember
 
 The interesting thing here is that this service is completely generic, you can send it any set of JSON-LD documents you like and it will combine them and return you the result. It takes the context and framing type from the first document in the post. (It might be nice to make them optional parameters on the request.)
  
+The ability to merge documents in this way might seem somewhat esoteric. However, it is very illustrative of the type of data transformation that we got for free having done the hard work earlier of identifying and labeling with URIs all the important entities in our data. And the ability to merge data with no additional scenario specific logic, will be an important behavior when we start to model the actual business rule execution and workflows directly in our data. 
 
-  
+
+
