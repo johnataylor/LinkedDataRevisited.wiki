@@ -9,7 +9,7 @@ Even when we have data in XML we still have multiple different way for that data
       <publisher by="Morgan Kaufmann" on="1993" />
     </book>
 
-The developer who came up with this XML clearly favored the more compact representation that can be had with using attributes but the net effect is really only that this XML snippet is just different, equally valid perhaps, but different all the same. And of course, we would really like to understand that these two peices of XML are actually talking about the same thing. So what we need to do then is normalize. And rather than picking a winner between these two formats instead we are going to focus on the concepts, the real semantics, in the data - and that means translating this XML into RDF. Here is the transformation:
+The developer who came up with this XML clearly favored the more compact representation that can be had with using attributes, however, the net effect has really only been that this XML snippet is just different, equally valid perhaps, but different all the same. And of course, we would really like to understand that these two peices of XML are actually talking about the same thing. So what we need to do then is normalize. And rather than picking a winner between these two formats instead we are going to focus on the concepts, the real semantics, in the data - and that means translating this XML into RDF. Here is the transformation:
 
     <?xml version="1.0" encoding="utf-8" ?>
     <xsl:stylesheet
@@ -71,7 +71,5 @@ And, of course, you can give this one a try to:
 
     curl -X POST -T Book7.xml -o Book7.json http://transformwebapplication.azurewebsites.net/xml2json/808c5361b5efcca185d/BookAlt.xslt/BookContext.json/Book
 
-Note that the XSLT we are using here has changed.
+The number 808c5361b5efcca185d is the [Metadata Repository](https://gist.github.com/johnataylor/808c53661b5efcca185d) gist where the service finds the XSLT and JSON-LD context and finally "Book" is the JSON-LD framing type.
 
-Incidentally the identifier 808c5361b5efcca185d in the URL we just used is simply a reference to the gist [Metadata Repository](https://gist.github.com/johnataylor/808c53661b5efcca185d). The service running in Azure is completely stateless and is just reading the files from the gist we specify in the request. Feel free to setup your own gist and specify that in the request.
- 
