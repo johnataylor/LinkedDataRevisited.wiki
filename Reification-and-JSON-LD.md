@@ -37,7 +37,9 @@ Working with this in JavaScript the programmer would most likely ignore the "@id
 
 In reality we would probably add a JSON-LD context to this that specified both "production" and "stars" as containers. Once we have done that they will always be rendered in the JSON as arrays even if there is a single property. And the JavaScript programmer would be able to use the languages array access syntax. In fact declaring the containers would mean the programmer could consistently use the array syntax so that would be a good thing to do in this case.
 
-So the approach we took here was really just a matter of adding an extra level of indirection. This approach is actually used in the NuGet metadata repository. The NuGet metadata repository is built from the ground up with JSON-LD; the core structure on the service is an append-only database, basically a transaction log. New metadata documents are simply added to this ordered structure; but so are edits to existing metadata. The client however is only interested in the latest version of an edited set of metadata: it wants to see the current description/title/tags etc. not a history of edits. The solution was to introduce another artifact that actually represents this current latest version of the metadata and then have that point at the particular revision in the append-only structure. The client is forced to step one extra level into the structure, but because that is always consistent this turns out not to be a concern. The append-only structure is referred to as the Catalog with the individual revisions referred to as Catalog Entries and the permanent, current version is referred to as a registration, the result looks like this:
+So the approach we took here was really just a matter of adding an extra level of indirection. This approach is actually used in the NuGet metadata repository. The NuGet metadata repository is built from the ground up with JSON-LD; the core structure on the service is an append-only database, basically a transaction log. New metadata documents are simply added to this ordered structure; but so are edits to existing metadata. The client however is only interested in the latest revision of the metadata that contains the latest edits: it naturally wants to see the current description/title/tags etc.
+
+The solution was to introduce another artifact that actually represents this current latest version of the metadata and then have that point at the particular revision in the append-only structure. The client is forced to step one extra level into the structure, but because that is always consistent this turns out not to be a concern. The append-only structure is referred to as the Catalog with the individual revisions referred to as Catalog Entries and the permanent, current revision is referred to as a Registration, the result looks like this:
 
 First the catalog entries:
 
@@ -62,10 +64,4 @@ but the client always binds to:
       "catalogEntry": "http://nuget.org/catalog/ef.2015.12.25"
     }
 
-Whether we added a notion of time to the "description" property or whether we just directly modeled revisions is a matter of interpretation. Th point is that directly modeling the concept of revision, as we've done here, sits nicely in the JSON. 
-
-
- 
-
-
-
+Whether a notion of time was added to the "description" property or whether we just have a direct model of revisions is a matter of interpretation. Th point is only that the extra nested entity sits more comfortably in the JSON.
