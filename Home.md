@@ -12,6 +12,6 @@ Welcome to the LinkedDataRevisited wiki!
 
 * [Reification and JSON-LD](/johnataylor/LinkedDataRevisited/wiki/Reification-and-JSON-LD)
 
-* [Architectural Considerations](/johnataylor/LinkedDataRevisited/wiki/Architectural-Considerations)
+* [Rules and Workflow](/johnataylor/LinkedDataRevisited/wiki/Rules-and-Workflow)
 
-* [Rules and Workflow](/johnataylor/LinkedDataRevisited/wiki/Rules-and-Business-Process-Automation)
+* [Architectural Considerations](/johnataylor/LinkedDataRevisited/wiki/Architectural-Considerations)
