@@ -110,7 +110,7 @@ The "@" properties have captured extra information, in fact there is no informat
 
 The code we use to do this transformation is all built out of Open-Source components. (It should come as no surprise that once we had decided to follow industry standards we got to take our pick from some Open Source components.) However, if you just want to give it a try, here is a service that does the work. The code for that service is here [TransformWebApplication](https://github.com/johnataylor/LinkedDataRevisited/tree/master/TransformWebApplication).
 
-Just save the original XML into a file called "Book1.xml" and then you can use the following command line:
+The service is up and running in the cloud and you can go ahead and give it a try, just save the original XML into a file called "Book1.xml" and then you can use the following command line:
 
     curl -X POST -T Book1.xml -o Book1.json http://transformwebapplication.azurewebsites.net/xml2json/808c53661b5efcca185d/Book.xslt/BookContext.json/Book
 
