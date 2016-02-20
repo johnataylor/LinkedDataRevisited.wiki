@@ -4,7 +4,7 @@ Welcome to the LinkedDataRevisited wiki!
 
 * [XML 2 JSON](/johnataylor/LinkedDataRevisited/wiki/XML-2-JSON)
 
-* [Unified representation](/johnataylor/LinkedDataRevisited/wiki/Unified-representation)
+* [Unified Representation](/johnataylor/LinkedDataRevisited/wiki/Unified-Representation)
 
 * [Namespaces and Vocabulary](/johnataylor/LinkedDataRevisited/wiki/Namespaces-and-Vocabulary)
 
