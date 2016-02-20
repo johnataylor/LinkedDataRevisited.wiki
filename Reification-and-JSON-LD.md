@@ -18,7 +18,7 @@ After all there may only be only one Laurence Olivier, but there have been many 
 
 However that doesn't sit particularly well with the entity focused nature of JSON (and therefore JSON-LD.) Another solution would be to adjust our model slightly and introduce the notion of Production, so we might now say:
 
-    <hamlet> <has_production> <hamlet_movie_1948> .
+    <hamlet> <production> <hamlet_movie_1948> .
     <hamlet_movie_1948> <stars> <laurence_olivier> .
 
 This approach is a much better fit for JSON. And it is arguably a better, more accurate, model. At least it is closer to the way we might talk about the matter. The programmer working directly with the JSON now just has to deal with:
