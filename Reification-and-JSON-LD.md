@@ -61,7 +61,10 @@ And then the client always binds to:
 
     {
       "@id": "http://nuget.org/registration/ef",
-      "catalogEntry": "http://nuget.org/catalog/ef.2015.12.25"
+      "catalogEntry": {
+        "@id": "http://nuget.org/catalog/ef.2015.12.25",
+        "description": "A much better attempt at describing this."
+      }
     }
 
 Whether a notion of time was added to the "description" property or whether we just have a direct model of revisions is a matter of interpretation. The point is only that the extra nested entity sits more comfortably in the JSON.
