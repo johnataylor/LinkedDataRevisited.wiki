@@ -106,7 +106,7 @@ The only addition step we might need is to give that final process some hints so
 
 Generally code that deals with JSON is very good at ignoring what it doesn't understand and so we shouldn't be concerned about the various "@" properties. So looking past those, we have a JSON document where properties are properties in the JSON and collections are arrays in the JSON.
 
-The "@" properties have captured extra information, in fact there is no information loss from the original XML. Looking at the @context itself we can see that its a mix of namespace declaration (the "@vocab"), aliasing (the word "book" is an alias for the JSON-LD keyword "@graph") and serialization hints ("authors" is declared as a collection so that even if there is a single it is still rendered as an array.)
+The "@" properties have captured extra information, in fact there is no information loss from the original XML, no accidental ambiguity. Looking at the @context itself we can see that its a mix of namespace declaration (the "@vocab"), aliasing (the word "books" is an alias for the JSON-LD keyword "@graph") and serialization hints ("authors" is declared as a collection so that even if there is a single property value it is still rendered as an array.)
 
 The code we use to do this transformation is all built out of Open-Source components. (It should come as no surprise that once we had decided to follow industry standards we got to take our pick from some Open Source components.) However, if you just want to give it a try, here is a service that does the work. The code for that service is here [TransformWebApplication](https://github.com/johnataylor/LinkedDataRevisited/tree/master/TransformWebApplication).
 
