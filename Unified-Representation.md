@@ -1,4 +1,4 @@
-Even when we have data in XML we still have multiple different way for that data to be represented in the XML. Perhaps we should stop obsessing over the format and start focusing more on the concepts. Here is the same book, but expressed in a very different peice of XML.
+Even when we have data in XML we still have multiple different way for that data to be represented in the XML. Perhaps we should stop obsessing over the format and start focusing more on the concepts. Here is the same book we used in the [XML 2 JSON](/johnataylor/LinkedDataRevisited/wiki/XML-2-JSON) article, but expressed in a very different peice of XML.
 
     <?xml version="1.0" encoding="utf-8" ?>
     <book xmlns="http://schemas.example.org/alt/library"
@@ -72,4 +72,3 @@ And, of course, you can give this one a try to:
     curl -X POST -T Book7.xml -o Book7.json http://transformwebapplication.azurewebsites.net/xml2json/808c5361b5efcca185d/BookAlt.xslt/BookContext.json/Book
 
 The number 808c5361b5efcca185d is the [Metadata Repository](https://gist.github.com/johnataylor/808c53661b5efcca185d) gist where the service finds the XSLT and JSON-LD context and finally "Book" is the JSON-LD framing type.
-
