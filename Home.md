@@ -4,7 +4,7 @@ Welcome to the LinkedDataRevisited wiki!
 
 * [XML 2 JSON](/johnataylor/LinkedDataRevisited/wiki/XML-2-JSON)
 
-* [Real world example of XML 2 JSON](/johnataylor/LinkedDataRevisited/wiki/Real-world-example-of-XML-2-JSON)
+* _DRAFT_ [Real world example of XML 2 JSON](/johnataylor/LinkedDataRevisited/wiki/Real-world-example-of-XML-2-JSON)
 
 * [Unified Representation](/johnataylor/LinkedDataRevisited/wiki/Unified-Representation)
 
@@ -14,8 +14,8 @@ Welcome to the LinkedDataRevisited wiki!
 
 * [Merging](/johnataylor/LinkedDataRevisited/wiki/Merging)
 
-* [Querying](/johnataylor/LinkedDataRevisited/wiki/Querying)
+* _DRAFT_ [Querying](/johnataylor/LinkedDataRevisited/wiki/Querying)
 
-* [Rules and Workflow](/johnataylor/LinkedDataRevisited/wiki/Rules-and-Workflow)
+* _DRAFT_ [Rules and Workflow](/johnataylor/LinkedDataRevisited/wiki/Rules-and-Workflow)
 
 * [Architectural Considerations](/johnataylor/LinkedDataRevisited/wiki/Architectural-Considerations)
