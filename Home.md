@@ -14,6 +14,8 @@ Welcome to the LinkedDataRevisited wiki!
 
 * [Merging](/johnataylor/LinkedDataRevisited/wiki/Merging)
 
+* [Querying](/johnataylor/LinkedDataRevisited/wiki/Querying)
+
 * [Rules and Workflow](/johnataylor/LinkedDataRevisited/wiki/Rules-and-Workflow)
 
 * [Architectural Considerations](/johnataylor/LinkedDataRevisited/wiki/Architectural-Considerations)
