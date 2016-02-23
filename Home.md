@@ -10,9 +10,9 @@ Welcome to the LinkedDataRevisited wiki!
 
 * [Namespaces and Vocabulary](/johnataylor/LinkedDataRevisited/wiki/Namespaces-and-Vocabulary)
 
-* [Merging](/johnataylor/LinkedDataRevisited/wiki/Merging)
-
 * [Reification and JSON-LD](/johnataylor/LinkedDataRevisited/wiki/Reification-and-JSON-LD)
+
+* [Merging](/johnataylor/LinkedDataRevisited/wiki/Merging)
 
 * [Rules and Workflow](/johnataylor/LinkedDataRevisited/wiki/Rules-and-Workflow)
 
