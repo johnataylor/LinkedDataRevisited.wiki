@@ -10,3 +10,7 @@ Algorithm is:
 
 Rules are here:
 
+https://gist.github.com/johnataylor/942a0b28ddc493188ccd
+
+and example is here:
+
