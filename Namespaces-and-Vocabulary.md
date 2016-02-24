@@ -6,7 +6,7 @@ Something that can really help when we start to share our data is adopting a com
 
 One of the key motivations for adopting a standard vocabulary is that it allows our data to be consumed by agents we had not anticipated. For example, search engines, whether public or private are immediately able to be just that little bit smarter about indexing our dcouments. That can't be a bad thing.
 
-Perhaps a little ironically the example we introduced in our first couple of recipes was metadata to describe a published book. In hindsight we could have just used Dublin Core rather than struggling to find our own words. The good news is the mistake is easily corrected. All we would need to do is evaluate a series of rules that express the equivalence.
+Perhaps a little ironically the example we introduced in our first couple of articles was metadata to describe a published book. In hindsight we could have just used Dublin Core rather than struggling to find our own words. The good news is the mistake is easily corrected. All we would need to do is evaluate a series of rules that express the equivalence.
 
 So this is our priorities when we are looking at handling our legacy data: firstly, get the URIs right and consistent (this might be easy or might not) and then secondly, use a consistent vocabulary (that's certainly easy) and then finally, (and only "finally" because this one is correctable) use an industry standard vocabulary when it fits.
 
