@@ -16,5 +16,5 @@ and example is here:
 
 https://gist.github.com/johnataylor/ad7d21689b79a6134402
 
-and obviously this is running in the service - just POST an instance and the update(s) to the eval endpoint and you'll get back the new instance.
+and this is running in the service - just POST an instance and the update(s) to the eval endpoint and you'll get back the new instance. _Fully worked example in the pipeline_
 
