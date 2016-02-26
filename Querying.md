@@ -70,6 +70,13 @@ Or the expression:
 
 Will list all the books we have in our library (assuming, of course, that we have [Merged](/johnataylor/LinkedDataRevisited/wiki/Merging) all our book data sets into the one big data set.) 
 
+More advanced queries might combine several expressions together, where a variable of the same name used across the set of expressions represents a join. For example:
+
+    ?book title "Transaction Processing: Concepts and Techniques" .
+    ?book author ?author .
+    ?author name ?name .
+
+would give us the names of the authors of the book titled "Transaction Processing: Concepts and Techniques".
 
 * introduce the notion of query on a triple set - refer to O'Reilly book
 
