@@ -36,10 +36,17 @@ Viewing this as an RDF data set means seeing it as a series of statements or ass
 
 Here, then, are the statements in this JSON:
 
-| Subject | Predicate | Object |
-|---------|-----------|--------|
-| <http://example.org/book/1-55860-190-2.json> | @type | Book |
- 
+| Subject                                               | Predicate | Object                                               |
+|-------------------------------------------------------|-----------|------------------------------------------------------|
+| http://example.org/book/1-55860-190-2.json            | @type     | Book                                                 |
+| http://example.org/book/1-55860-190-2.json            | author    | http://example.org/book/author/Jim%20Gray.json       |
+| http://example.org/book/1-55860-190-2.json            | author    | http://example.org/book/author/Andreas%20Reuter.json |
+| http://example.org/book/1-55860-190-2.json            | title     | "Transaction Processing: Concepts and Techniques"    |
+| http://example.org/book/author/Jim%20Gray.json        | @type     | Author                                               |
+| http://example.org/book/author/Jim%20Gray.json        | name      | "Jim Gray"                                           |
+| http://example.org/book/author/Andreas%20Reuter.json  | @type     | Author                                               |
+| http://example.org/book/author/Andreas%20Reuter.json  | name      | "Andreas Reuter"                                     |
+
 
 
 
