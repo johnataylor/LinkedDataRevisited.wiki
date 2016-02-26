@@ -38,7 +38,7 @@ Here, then, are the statements in this JSON:
 
 | Subject | Predicate | Object |
 |---------|-----------|--------|
-| http://example.org/book/1-55860-190-2.json | @type | Book |
+| <http://example.org/book/1-55860-190-2.json> | @type | Book |
  
 
 
