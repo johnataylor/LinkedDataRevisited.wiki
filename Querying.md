@@ -37,19 +37,21 @@ Consider, for example, our book example:
 
 Viewing this as an RDF data set means seeing it as a series of statements or assertions. Each of these statements consists, rather like regular English language sentences, of a subject, predicate and object. This view on the data naturally assumes the explicit identity of the subjects and objects. And naturally, as in regular language, the object of one statement might well be the subject of another.
 
-Here, then, are the statements in this JSON:
+Here, then, are the statements in this JSON (shortening the @id URIs so they fit on the page):
 
-| Subject                                               | Predicate | Object                                               |
-|-------------------------------------------------------|-----------|------------------------------------------------------|
-| .../book/1-55860-190-2.json            | @type     | Book                                                 |
-| http://example.org/book/1-55860-190-2.json            | author    | http://example.org/book/author/Jim%20Gray.json       |
-| http://example.org/book/1-55860-190-2.json            | author    | http://example.org/book/author/Andreas%20Reuter.json |
-| http://example.org/book/1-55860-190-2.json            | title     | "Transaction Processing: Concepts and Techniques"    |
-| http://example.org/book/author/Jim%20Gray.json        | @type     | Author                                               |
-| http://example.org/book/author/Jim%20Gray.json        | name      | "Jim Gray"                                           |
-| http://example.org/book/author/Andreas%20Reuter.json  | @type     | Author                                               |
-| http://example.org/book/author/Andreas%20Reuter.json  | name      | "Andreas Reuter"                                     |
-
+| Subject                                | Predicate | Object                                            |
+|----------------------------------------|-----------|---------------------------------------------------|
+| .../book/1-55860-190-2.json            | @type     | Book                                              |
+| .../book/1-55860-190-2.json            | author    | .../book/author/Jim%20Gray.json                   |
+| .../book/1-55860-190-2.json            | author    | .../book/author/Andreas%20Reuter.json             |
+| .../book/1-55860-190-2.json            | title     | "Transaction Processing: Concepts and Techniques" |
+| .../book/1-55860-190-2.json            | isbn      | "1-55860-190-2"                                   |
+| .../book/1-55860-190-2.json            | published | "1993"                                            |
+| .../book/1-55860-190-2.json            | publisher | "Morgan Kaufmann"                                 |
+| .../book/author/Jim%20Gray.json        | @type     | Author                                            |
+| .../book/author/Jim%20Gray.json        | name      | "Jim Gray"                                        |
+| .../book/author/Andreas%20Reuter.json  | @type     | Author                                            |
+| .../book/author/Andreas%20Reuter.json  | name      | "Andreas Reuter"                                  |
 
 
 
