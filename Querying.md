@@ -53,6 +53,22 @@ Here, then, are the statements in this JSON (shortening the @id URIs so they fit
 | .../book/author/Andreas%20Reuter.json  | @type     | Author                                            |
 | .../book/author/Andreas%20Reuter.json  | name      | "Andreas Reuter"                                  |
 
+Seeing the data in this tabular form and its not too hard to imagine how we can now query it. The fundamental process is one of matching expressions against the data where the expressions have either a fixed term that must match or a variable that can take on any value. We will indicate variables with a preceding "?" character. For example, the following expression:
+
+    ?book author ?author .
+
+Will match the following:
+
+| Subject                                | Predicate | Object                                            |
+|----------------------------------------|-----------|---------------------------------------------------|
+| .../book/1-55860-190-2.json            | author    | .../book/author/Jim%20Gray.json                   |
+| .../book/1-55860-190-2.json            | author    | .../book/author/Andreas%20Reuter.json             |
+
+Or the expression:
+
+    ?book @type Book
+
+Will list all the books we have in our library (assuming, of course, that we have merged all our book data sets into the one big data set.) 
 
 
 * introduce the notion of query on a triple set - refer to O'Reilly book
