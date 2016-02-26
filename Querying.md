@@ -32,6 +32,11 @@ Consider, for example, our book example:
       }
     }
 
+Viewing this as an RDF data set means seeing it as a series of statements or assertions. Each of these statements consists, rather like regular English language sentences, of a subject, predicate and object. This view on the data naturally assumes the explicit identity of the subjects and objects. And naturally, as in regular language, the object of one statement might well be the subject of another.
+
+Here, then, are the statements in this JSON:
+
+ 
 
 
 
