@@ -80,9 +80,13 @@ would give us the names of the authors of the book titled "Transaction Processin
 
 As it turns out implementing this pattern matching query logic based on variable binding is relatively straight forward. Significantly easier than, for example, implementing a SQL query engine. Perhaps even simpler than implementing an XPath query engine. Perhaps that's a little ironic given that what we have here is a graph query capability whereas the SQL and XPath queries are limited to a relational model and a tree structure respectfully.
 
+TODO:
 
 * introduce the notion of query on a triple set - refer to O'Reilly book
 
 * introduce C# implementation (and the JavaScript implementation if we can find it again!)
 
 * introduce SPARQL (and set up an endpoint where we can cURL some examples)
+
+* introduce the notion of a SPARQL CONSTRUCT statement where the result of the graph query is another graph (that can, naturally, be merged back into the original graph)
+
