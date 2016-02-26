@@ -1,10 +1,42 @@
-We have spend a lot of time crafting our data transformations such that the resulting JSON forms a natural easy to use object model for the JavaScript programmer. It is difficult to overstate the importance of doing this, however, it is not the only game in town: we want to be able to query our data.
+We have spend a lot of time crafting our data transformations such that the resulting JSON forms a natural and easy to use object model for the JavaScript programmer. However, binding our data to imperative code it is not the only game in town, in fact, for many of the most important aspects of our system imperative code would simply introduce too much coupling. We also want to be able to provide features to our users, who are not necessarily professional programmers, that allow them to customize the behavior of the software but at a very high level.
 
-Query is a very special, perhaps the most special, form of data transformation. A large part of the agenda of normalizing all our data into JSON-LD is that it has made it all easy to query.
+When we tug on this thread a little it turns out that both our desire for more maintainable engineering within our implementations and our requirements to build advanced customization features for our users depend on the ability to query the application data.
+
+A large part of the agenda of normalizing all our data into JSON-LD is that it has made it easy to query. However, our query is not going to be in terms of the regular JSON structures we have previously seen, instead we are going to look at the JSON we have through the lens of an RDF data set.
+
+Consider, for example, our book example:
+
+    {
+      "@id": "http://example.org/book/1-55860-190-2.json",
+      "@type": "Book",
+      "authors": [
+      {
+        "@id": "http://example.org/book/author/Jim%20Gray.json",
+        "@type": "Author",
+        "name": "Jim Gray"
+      },
+      {
+        "@id": "http://example.org/book/author/Andreas%20Reuter.json",
+        "@type": "Author",
+        "name": "Andreas Reuter"
+      }
+    ],
+    "title": "Transaction Processing: Concepts and Techniques",
+    "@context": {
+      "@vocab": "http://schemas.example.org/library#",
+      "authors": {
+        "@id": "author",
+        "@container": "@set"
+      },
+      "books": "@graph"
+    }
+}
+
+
+
 
 * introduce the notion of query on a triple set - refer to O'Reilly book
 
 * introduce C# implementation (and the JavaScript implementation if we can find it again!)
 
 * introduce SPARQL (and set up an endpoint where we can cURL some examples)
-
