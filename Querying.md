@@ -21,6 +21,9 @@ Consider, for example, our book example:
           "name": "Andreas Reuter"
         }
       ],
+      "isbn": "1-55860-190-2",
+      "published": "1993",
+      "publisher": "Morgan Kaufmann",
       "title": "Transaction Processing: Concepts and Techniques",
       "@context": {
         "@vocab": "http://schemas.example.org/library#",
