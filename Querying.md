@@ -41,7 +41,7 @@ Here, then, are the statements in this JSON:
 
 | Subject                                               | Predicate | Object                                               |
 |-------------------------------------------------------|-----------|------------------------------------------------------|
-| http://example.org/book/1-55860-190-2.json            | @type     | Book                                                 |
+| .../book/1-55860-190-2.json            | @type     | Book                                                 |
 | http://example.org/book/1-55860-190-2.json            | author    | http://example.org/book/author/Jim%20Gray.json       |
 | http://example.org/book/1-55860-190-2.json            | author    | http://example.org/book/author/Andreas%20Reuter.json |
 | http://example.org/book/1-55860-190-2.json            | title     | "Transaction Processing: Concepts and Techniques"    |
