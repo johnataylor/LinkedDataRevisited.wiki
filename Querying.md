@@ -53,7 +53,7 @@ Here, then, are the statements in this JSON (shortening the @id URIs so they fit
 | .../book/author/Andreas%20Reuter.json  | @type     | Author                                            |
 | .../book/author/Andreas%20Reuter.json  | name      | "Andreas Reuter"                                  |
 
-Seeing the data in this tabular form and its not too hard to imagine how we can now query it. The fundamental process is one of matching expressions against the data where the expressions have either a fixed term that must match or a variable that can take on any value. We will indicate variables with a preceding "?" character. For example, the following expression:
+Seeing the data in this tabular form and it's not too hard to imagine how we can now query it. The fundamental process is one of matching expressions against the data where the expressions have either a fixed term that must match or a variable that can take on any value. We will indicate variables with a preceding "?" character. For example, the following expression:
 
     ?book author ?author .
 
