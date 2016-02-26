@@ -10,27 +10,27 @@ Consider, for example, our book example:
       "@id": "http://example.org/book/1-55860-190-2.json",
       "@type": "Book",
       "authors": [
-      {
-        "@id": "http://example.org/book/author/Jim%20Gray.json",
-        "@type": "Author",
-        "name": "Jim Gray"
-      },
-      {
-        "@id": "http://example.org/book/author/Andreas%20Reuter.json",
-        "@type": "Author",
-        "name": "Andreas Reuter"
+        {
+          "@id": "http://example.org/book/author/Jim%20Gray.json",
+          "@type": "Author",
+          "name": "Jim Gray"
+        },
+        {
+          "@id": "http://example.org/book/author/Andreas%20Reuter.json",
+          "@type": "Author",
+          "name": "Andreas Reuter"
+        }
+      ],
+      "title": "Transaction Processing: Concepts and Techniques",
+      "@context": {
+        "@vocab": "http://schemas.example.org/library#",
+        "authors": {
+          "@id": "author",
+          "@container": "@set"
+        },
+        "books": "@graph"
       }
-    ],
-    "title": "Transaction Processing: Concepts and Techniques",
-    "@context": {
-      "@vocab": "http://schemas.example.org/library#",
-      "authors": {
-        "@id": "author",
-        "@container": "@set"
-      },
-      "books": "@graph"
     }
-}
 
 
 
