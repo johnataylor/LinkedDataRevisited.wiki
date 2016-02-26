@@ -36,6 +36,9 @@ Viewing this as an RDF data set means seeing it as a series of statements or ass
 
 Here, then, are the statements in this JSON:
 
+| Subject | Predicate | Object |
+|---------|-----------|--------|
+| http://example.org/book/1-55860-190-2.json | @type | Book |
  
 
 
