@@ -68,7 +68,7 @@ Or the expression:
 
     ?book @type Book
 
-Will list all the books we have in our library (assuming, of course, that we have merged all our book data sets into the one big data set.) 
+Will list all the books we have in our library (assuming, of course, that we have [Merged](/johnataylor/LinkedDataRevisited/wiki/Merging) all our book data sets into the one big data set.) 
 
 
 * introduce the notion of query on a triple set - refer to O'Reilly book
