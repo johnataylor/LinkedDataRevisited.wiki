@@ -11,15 +11,26 @@ XSLT is very good at dealing with high level structural transformations but not 
 
 One of the points made in [JSON 2 XML](/johnataylor/LinkedDataRevisited/wiki/XML-2-JSON) was that the consistent creation of URIs was of the utmost importance. The NuGet system is based on case-insensitive package identifiers, in various places these package identifiers form part of the path component of URIs. However, the path component of URIs is case sensitive and the simplest thing to do was simply to consistently lowercase all the URIs. Another component of the generated URIs is the package version. NuGet package version numbers are based on [Semantic Versioning](http://semver.org), however, when the system was first put together validation at this level was very spotty, as a result the version numbers were very inconsistently formatted. Sometimes a package might state its version as 1.0 other times it might say 1.0.0.0; the correct Semantic Version would be 1.0.0. Normalizing these to a correct Semantic Version format was important not just because they form part of the URI but because core logic in the system depends on predictable ordering of the various versions of a package. String transformations, like lowercase, are more involved than they should be in XSLT, however, normalizing Semantic Version numbers would take an enormous amount of effort. The good news is that we have code in .NET to handle this. (This is actually available as a package called [NuGet Versioning](http://www.nuget.org/packages/NuGet.Versioning).) So rather than attempting to solve these field level transformations in XSLT the right thing to do is call out into code.
 
-The XSLT engine must be hosted and it is the responsibility of this hosting code to create these extension objects and make them available to the XSLT engine.
+The extension object used is [here](https://github.com/NuGet/NuGet.Services.Metadata/blob/master/src/Catalog/Helpers/XsltHelper.cs).
+
+The XSLT engine must be hosted and it is the responsibility of this hosting code to create these extension objects and make them available to the XSLT engine the code to do that is [here](https://github.com/NuGet/NuGet.Services.Metadata/blob/master/src/Catalog/Helpers/Utils.cs).
+
+The XSLT to translate the Nuspec XML can be found [here](https://github.com/NuGet/NuGet.Services.Metadata/blob/master/src/Catalog/xslt/nuspec.xslt).
+
+And here is one of the specific areas the extension object is used:
+
+    <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+      <ng:PackageDetails>
+        <xsl:variable name="path" select="concat(nuget:id, '.', obj:NormalizeVersion(nuget:version))" />
+        <xsl:attribute name="rdf:about">
+          <xsl:value-of select="obj:LowerCase(concat($base, $path, $extension))"/>
+        </xsl:attribute>
+    ...
+
+As you can hopefully see, the game here is very much to create normalized, consistent URIs from our inconsistent historical data.
 
 
 
-
-
-
-* we wanted lower-case URIs - lower casing in XSLT is silly - so we used an extension in code with [Extension Objects](https://msdn.microsoft.com/en-us/library/tf741884%28v=vs.110%29.aspx?f=255&MSPPError=-2147217396)
-* we wanted normalized [Semantic Versioning](http://semver.org/) - again we used [Extension Objects](https://msdn.microsoft.com/en-us/library/tf741884%28v=vs.110%29.aspx?f=255&MSPPError=-2147217396) and we called out to a [NuGet Package](https://www.nuget.org/packages/NuGet.Versioning/) we had that did the work
 * we wanted to create absolute addresses that could be followed - we parameterized the XSLT with a baseAddress
 * we wanted to create unique addresses at a fine level of granularity - we passed the address through the hierarchy of the XML extending the path with the traversal into the tree
 * otherwise we were happy with the properties in the in XML just becoming the properties in the JSON
