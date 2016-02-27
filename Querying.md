@@ -78,7 +78,7 @@ More advanced queries might combine several expressions together, where a variab
 
 would give us the names of the authors of the book titled "Transaction Processing: Concepts and Techniques".
 
-As it turns out implementing this pattern matching query logic based on variable binding is relatively straight forward. Significantly easier than, for example, implementing a SQL query engine. Perhaps even simpler than implementing an XPath query engine. Perhaps that's a little ironic given that what we have here is a graph query capability whereas the SQL and XPath queries are limited to a relational model and a tree structure respectfully.
+As it turns out implementing this pattern matching query logic based on variable binding is relatively straight forward. Significantly easier than implementing a SQL query engine. Perhaps even simpler than implementing an XPath query engine: a little ironic given that what we have here is a graph query capability whereas the SQL and XPath queries are limited to a relational model and a tree structure respectfully.
 
 TODO:
 
