@@ -13,7 +13,7 @@ One of the points made in [JSON 2 XML](/johnataylor/LinkedDataRevisited/wiki/XML
 
 The extension object used is [here](https://github.com/NuGet/NuGet.Services.Metadata/blob/master/src/Catalog/Helpers/XsltHelper.cs).
 
-The XSLT engine must be hosted and it is the responsibility of this hosting code to create these extension objects and make them available to the XSLT engine the code to do that is [here](https://github.com/NuGet/NuGet.Services.Metadata/blob/master/src/Catalog/Helpers/Utils.cs).
+The XSLT engine must be hosted and it is the responsibility of this hosting code to create these extension objects and make them available to the XSLT engine the code to do that contained in [here](https://github.com/NuGet/NuGet.Services.Metadata/blob/master/src/Catalog/Helpers/Utils.cs).
 
 The XSLT to translate the Nuspec XML can be found [here](https://github.com/NuGet/NuGet.Services.Metadata/blob/master/src/Catalog/xslt/nuspec.xslt).
 
