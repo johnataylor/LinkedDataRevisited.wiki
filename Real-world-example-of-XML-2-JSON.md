@@ -91,7 +91,11 @@ Again most of the work we are doing is manufacturing URIs to label the concepts 
 
 ## Is There an Even More Generic Approach?
 
-Looking back over this its tempting to ask is there an even more generic solution than we have? It should first be said that we weren't actually trying to take a generic approach: we were just trying to solve a specific problem with a simple solution. Anyhow, what we have feels pretty generic already, after all we only have to edit an XML document (the XSLT) if the structure should change. But still we have to edit the XSLT and maybe we have to write some more extensions. Another approach we considered but didn't have time to experiment with was having a much more generic XSLT - in fact one not dissimilar to the namespace-normalizing one above - and then having an extension that acts as the URI factory involved for every element. That might turn out significantly more generic? In such an approach, perhaps, we could then have some rules execute in the extension to create the actual URI: after all we've said the main goal here is to stamp URIs onto entities in the XML. Anyhow, enough brain-storming! There are many way to get the job done, some more generic than others.
+Looking back over this its tempting to ask is there an even more generic solution than we have? First we should say that we weren't actually trying to take a generic approach; we were just trying to solve a specific problem with a simple solution using the technology we had available to us.
+
+Anyhow, what we have feels pretty generic already, after all we only have to edit an XML document (the XSLT) if the structure should change. But still we have to edit the XSLT and maybe we have to write some more extensions.
+
+Another approach we considered but didn't have time to experiment with was having a much more generic XSLT - in fact one not dissimilar to the namespace-normalizing one above - and then having an extension that acts as the URI factory involved for every element. That might turn out significantly more generic? In such an approach, perhaps, we could then have some rules execute in the extension to create the actual URI: after all we've said the main goal here is to stamp URIs onto entities in the XML. Anyhow, enough brain-storming! There are many way to get the job done, some more generic than others.
 
 ## Otherwise Just Copy the Properties Across
 
