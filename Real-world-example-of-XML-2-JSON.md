@@ -27,14 +27,47 @@ And here is one of the specific areas the extension object is used:
         </xsl:attribute>
     ...
 
-As you can hopefully see, the game here is very much to create normalized, consistent URIs from our inconsistent historical data.
+Hopefully it is clear that the aim here is to create normalized, consistent URIs from our sometimes inconsistent historical data.
+
+We wanted to create absolute addresses that could be followed but when we wrote the XSLT we weren't exactly sure what that exact address would be so we parameterized the XSLT with a base address from which we constructed the URIs we were generating we also passed in a file extension. These are constant with values something like "http://api.nuget.org/v3" and ".json" for $base and $extension respectfully. More interesting is the use of URI fragments.  
+
+The JSON created with this XSLT represents a single physical document. The actual physical address of that document is the @id of the root object. This was a simplification and allows us to walk through all the data by clicking on links simply using a browser and a plugin that understands JSON documents. Consistent with this physical arrangement of the data we made all the URIs we generate for the various subordinate structures use fragments. In the JSON-LD model this are valid different URIs even if in the physical model of the Web they link back to the same document, in fact, that is exactly what we wanted. The challenge then became one of creating unique (and repeatable) URIs for the subordinate structures in the metadata that describes a package. This is done in the XSLT by appending to a $fragment variable as the recursive decent into the XML is done. In other words we create paths that correspond to the hierarchical nature of the XML and then we make those paths the fragment of the root node's URI. Actually simpler than it sounds. And when we need to disambiguate between children we managed to find a value in the XML that we could include in the fragment path.
+
+The following snippet from the nuspec XSLT is illustrative of this approach:
+
+  <xsl:template match="nuget:group">
+    <xsl:param name="path" />
+    <xsl:param name="parent_fragment" />
+    <ng:dependencyGroup>
+      <ng:PackageDependencyGroup>
+        <xsl:variable name="fragment">
+          <xsl:choose>
+            <xsl:when test="@targetFramework">
+              <xsl:value-of select="concat($parent_fragment, '/', @targetFramework)"/>
+            </xsl:when>
+            <xsl:when test="@name">
+              <xsl:value-of select="concat($parent_fragment, '/', @name)"/>
+            </xsl:when>
+            <xsl:otherwise>
+              <xsl:value-of select="$parent_fragment"/>
+            </xsl:otherwise>
+          </xsl:choose>
+        </xsl:variable>
+        <xsl:attribute name="rdf:about">
+          <xsl:value-of select="obj:LowerCase(concat($base, $path, $extension, $fragment))"/>
+        </xsl:attribute>
+        ...
+
+Again most of the work we are doing is manufacturing URIs to label the concepts we care about in our data.
+
+Otherwise we were happy with the properties in the in XML just becoming the properties in the JSON. This is basically how the book example worked too. So as a default, basically take the namespace+name of the XML element and make that the namespace+name of the corresponding JSON-LD property.
+
+Finally we wanted consistency in the structure of the JSON we created. Unlike JSON and most modern programming languages, RDF doesn't have a very effective first class notion of collections. JSON-LD is a true RDF serialization, however, it does a little extra work to overcome this incompatibility. By default if a property in the RDF data set has just a single value the JSON-LD framed format will be a property on an object in the JSON. However, if there happened to be two or more values associated with that property (aka predicate) name then the JSON-LD processor would have given us an array in the JSON. Flipping between an object property with a simple value and an object property with an array would be very annoying to any JavaScript programmer who happened to be trying to work with this data. The solution is to always force the data into an array whatever the count of values. This is done in the @context. So along with declaring the namespaces and some types we also declare that a property will also be a container. Having done that the property will always be rendered as an array. The context we used is [here](https://github.com/NuGet/NuGet.Services.Metadata/blob/master/src/Catalog/context/PackageDetails.json).
 
 
+ 
 
-* we wanted to create absolute addresses that could be followed - we parameterized the XSLT with a baseAddress
-* we wanted to create unique addresses at a fine level of granularity - we passed the address through the hierarchy of the XML extending the path with the traversal into the tree
-* otherwise we were happy with the properties in the in XML just becoming the properties in the JSON
-* we wanted consistency in the final JSON-LD - so we provided a context that declared all the collections so even single values became arrays
+Because JSON-LD - so we provided a context that declared all the collections so even single values became arrays
 
 
  
