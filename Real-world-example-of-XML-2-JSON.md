@@ -1,9 +1,30 @@
-
 Following the basic idea described in [JSON 2 XML](/johnataylor/LinkedDataRevisited/wiki/XML-2-JSON) lets look at a real world example.
 
-The scenario we are dealing with is the NuGet Package Management system for the .NET platform. [nuget.org](http://nuget.org) is a package repository and in order to support the ability of clients to decide which particular version of a package will be compatible the client needs to first access metadata about the package available from this remote package repository. This metadata is largely derived from an XML file contained in the package. This XML file is called the nuspec and the requirement was to make this metadata combined with some additional metadata available on the network as JSON. So at the heart of the implementation on the server is a translation between XML and JSON.
+First a quick recap on the approach: rather than trying to translate the constructs of XML into the constructs of JSON directly instead we are going to focus our efforts on simply labeling _consistently_ the concepts or entities we find in our XML with URIs. Having done that everything else falls into place with little or no effort.
 
-When this new metadata feed was implemented there was already a substantial number of packages in the system. But as anyone who has had to deal with legacy data knows, there are always some surprises when we start to dig into the problem, this one was particular odd: it appeared the developers who had originally put the old system together had missed the point on namespaces, in fact, they had managed to change the namespace in the XML for every release of the client tools and there had been quite a number of releases. So the first step was rather unusual: we are simply going to preprocess all the XML and normalize the namespaces. Because we understand the limited context this is a safe thing to do. But this experience was very illustrative, although its highly unlikely that you will come across a confusion exactly like this, you should expect to come across _something_ odd when you are dealing with historical data.
+NuGet is a package management system for the .NET framework. [nuget.org](http://nuget.org) is a package repository and provides a series of endpoints that provide metadata about the packages in the repository. For future flexibility in the client stack implementation the decision was made to serve this metadata up as JSON. However this metadata is largely derived from an XML file, called the "nuspec", contained in every package. So at the heart of the implementation on the server is a translation between XML and JSON.
+
+When this new metadata endpoint was implemented there was already a substantial number of packages in the system. But as anyone who has had to deal with legacy data knows, there are always some surprises when we start to dig into the problem. Here it appeared the developers who had originally put the old system together had just missed the point on XML namespaces, in fact, they had managed to change the namespace in the XML for every release of the client tools and by the time work was started on the new metadata endpoints there had been quite a number of releases.
+
+So the first step here is rather unusual: we are simply going to preprocess all the XML and normalize the namespaces. In this particular case this is a safe thing to do because we understand the limited context: in this particular scenario we know that properties of the same local name but residing in different namespaces were actually intended to be the same property. The XSLT to perform this initial step is a very direct implementation of exact this:
+
+    <?xml version="1.0" encoding="utf-8" ?>
+    <xsl:stylesheet 
+      xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
+      version="1.0">
+      <xsl:template match="*">
+        <xsl:element name="{local-name()}" namespace="http://schemas.microsoft.com/packaging/2012/06/nuspec.xsd">
+          <xsl:for-each select="@*">
+            <xsl:copy-of select="."/>
+          </xsl:for-each>
+          <xsl:apply-templates select="node()"/>
+        </xsl:element>
+      </xsl:template>  
+    </xsl:stylesheet>
+
+Perhaps 
+
+But this experience was very illustrative, although its highly unlikely that you will come across a confusion exactly like this, you should expect to come across _something_ odd when you are dealing with historical data.
 
 But if you should ever need this here is the [namespace normalizing XSLT](https://github.com/NuGet/NuGet.Services.Metadata/blob/master/src/Catalog/xslt/normalizeNuspecNamespace.xslt)
 
