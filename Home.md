@@ -4,7 +4,7 @@ Welcome to the LinkedDataRevisited wiki!
 
 * [XML 2 JSON](/johnataylor/LinkedDataRevisited/wiki/XML-2-JSON)
 
-* _DRAFT_ [Real world example of XML 2 JSON](/johnataylor/LinkedDataRevisited/wiki/Real-world-example-of-XML-2-JSON)
+* [Real world example of XML 2 JSON](/johnataylor/LinkedDataRevisited/wiki/Real-world-example-of-XML-2-JSON)
 
 * [Unified Representation](/johnataylor/LinkedDataRevisited/wiki/Unified-Representation)
 
