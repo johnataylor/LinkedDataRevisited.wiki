@@ -35,28 +35,28 @@ The JSON created with this XSLT represents a single physical document. The actua
 
 The following snippet from the nuspec XSLT is illustrative of this approach:
 
-  <xsl:template match="nuget:group">
-    <xsl:param name="path" />
-    <xsl:param name="parent_fragment" />
-    <ng:dependencyGroup>
-      <ng:PackageDependencyGroup>
-        <xsl:variable name="fragment">
-          <xsl:choose>
-            <xsl:when test="@targetFramework">
-              <xsl:value-of select="concat($parent_fragment, '/', @targetFramework)"/>
-            </xsl:when>
-            <xsl:when test="@name">
-              <xsl:value-of select="concat($parent_fragment, '/', @name)"/>
-            </xsl:when>
-            <xsl:otherwise>
-              <xsl:value-of select="$parent_fragment"/>
-            </xsl:otherwise>
-          </xsl:choose>
-        </xsl:variable>
-        <xsl:attribute name="rdf:about">
-          <xsl:value-of select="obj:LowerCase(concat($base, $path, $extension, $fragment))"/>
-        </xsl:attribute>
-        ...
+    <xsl:template match="nuget:group">
+      <xsl:param name="path" />
+      <xsl:param name="parent_fragment" />
+      <ng:dependencyGroup>
+        <ng:PackageDependencyGroup>
+          <xsl:variable name="fragment">
+            <xsl:choose>
+              <xsl:when test="@targetFramework">
+                <xsl:value-of select="concat($parent_fragment, '/', @targetFramework)"/>
+              </xsl:when>
+              <xsl:when test="@name">
+                <xsl:value-of select="concat($parent_fragment, '/', @name)"/>
+              </xsl:when>
+              <xsl:otherwise>
+                <xsl:value-of select="$parent_fragment"/>
+              </xsl:otherwise>
+            </xsl:choose>
+          </xsl:variable>
+          <xsl:attribute name="rdf:about">
+            <xsl:value-of select="obj:LowerCase(concat($base, $path, $extension, $fragment))"/>
+          </xsl:attribute>
+    ...
 
 Again most of the work we are doing is manufacturing URIs to label the concepts we care about in our data.
 
