@@ -64,10 +64,7 @@ Otherwise we were happy with the properties in the in XML just becoming the prop
 
 Finally we wanted consistency in the structure of the JSON we created. Unlike JSON and most modern programming languages, RDF doesn't have a very effective first class notion of collections. JSON-LD is a true RDF serialization, however, it does a little extra work to overcome this incompatibility. By default if a property in the RDF data set has just a single value the JSON-LD framed format will be a property on an object in the JSON. However, if there happened to be two or more values associated with that property (aka predicate) name then the JSON-LD processor would have given us an array in the JSON. Flipping between an object property with a simple value and an object property with an array would be very annoying to any JavaScript programmer who happened to be trying to work with this data. The solution is to always force the data into an array whatever the count of values. This is done in the @context. So along with declaring the namespaces and some types we also declare that a property will also be a container. Having done that the property will always be rendered as an array. The context we used is [here](https://github.com/NuGet/NuGet.Services.Metadata/blob/master/src/Catalog/context/PackageDetails.json).
 
-
- 
-
-Because JSON-LD - so we provided a context that declared all the collections so even single values became arrays
+Note the XSLT we have been discussing here won't actually run in the transformation service because it requires certain parameters to be set by the host, not least of which is the extension. The solution might be to develop a set of extensions the transformation service always understands and make available to every XSLT; even despite being created for the specific purpose of translating nuspec XML the functions themselves look pretty generic.
 
 
  
