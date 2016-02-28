@@ -6,7 +6,7 @@ First a quick recap on the approach: rather than trying to translate the constru
 
 ## The Scenario
 
-NuGet is a package management system for the .NET framework. [nuget.org](http://nuget.org) is a package repository and provides a series of endpoints that provide metadata about the packages in the repository. For future flexibility in the client stack implementation the decision was made to serve this metadata up as JSON. However this metadata is largely derived from an XML file, called the "nuspec", contained in every package. So at the heart of the implementation on the server is a translation between XML and JSON.
+NuGet is a package management system for the .NET framework. [nuget.org](http://nuget.org) is a package repository and provides a series of endpoints that provide metadata about the packages in the repository. For future flexibility in the client implementation(s) the decision was made to serve this metadata up as JSON. However this metadata is largely derived from an XML file, called the "nuspec", contained in every package. So at the heart of the implementation on the server is a translation between XML and JSON.
 
 ## Normalization Steps Within the XML World
 
@@ -89,9 +89,9 @@ The following snippet from the nuspec XSLT is illustrative of this approach:
 
 Again most of the work we are doing is manufacturing URIs to label the concepts we care about in our data.
 
-## Is There a Generic Approach?
+## Is There an Even More Generic Approach?
 
-
+Looking back over this its tempting to ask is there an even more generic solution than we have? It should first be said that we weren't actually trying to take a generic approach: we were just trying to solve a specific problem with a simple solution. Anyhow, what we have feels pretty generic already, after all we only have to edit an XML document (the XSLT) if the structure should change. But still we have to edit the XSLT and maybe we have to write some more extensions. Another approach we considered but didn't have time to experiment with was having a much more generic XSLT - in fact one not dissimilar to the namespace-normalizing one above - and then having an extension that acts as the URI factory involved for every element. That might turn out significantly more generic? In such an approach, perhaps, we could then have some rules execute in the extension to create the actual URI: after all we've said the main goal here is to stamp URIs onto entities in the XML. Anyhow, enough brain-storming! There are many way to get the job done, some more generic than others.
 
 ## Otherwise Just Copy the Properties Across
 
