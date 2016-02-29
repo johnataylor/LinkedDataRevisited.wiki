@@ -101,7 +101,25 @@ Otherwise we were happy with the properties in the in XML just becoming the prop
 
 ## Make Sure the JSON You Generate is Always Consistent
 
-Finally we wanted consistency in the structure of the JSON we created. Unlike JSON and most modern programming languages, RDF doesn't have a very effective first class notion of collections. JSON-LD is a true RDF serialization, however, it does a little extra work to overcome this incompatibility. By default if a property in the RDF data set has just a single value the JSON-LD framed format will be a property on an object in the JSON. However, if there happened to be two or more values associated with that property (aka predicate) name then the JSON-LD processor would have given us an array in the JSON. Flipping between an object property with a simple value and an object property with an array would be very annoying to any JavaScript programmer who happened to be trying to work with this data. The solution is to _always_ force the creation of an array if we know the data _might_ generate an array. This is done in the @context. So along with declaring the namespaces and some types we also declare that a property will also be a container. Having done that the property will always be rendered as an array. The context we used is [here](https://github.com/NuGet/NuGet.Services.Metadata/blob/master/src/Catalog/context/PackageDetails.json).
+Finally we wanted consistency in the structure of the JSON we created. Unlike JSON and most modern programming languages, RDF doesn't have a very effective first class notion of collections. JSON-LD is a true RDF serialization, however, it does a little extra work to overcome this incompatibility. By default if a property in the RDF data set has just a single value the JSON-LD framed format will be a property on an object in the JSON. However, if there happened to be two or more values associated with that property (aka predicate) name then the JSON-LD processor would have given us an array in the JSON. Flipping between an object property with a simple value and an object property with an array would be very annoying to any JavaScript programmer who happened to be trying to work with this data. The solution is to _always_ force the creation of an array if we know the data _might_ generate an array. This is done in the @context. So along with declaring the namespaces and some types we also declare that a property will also be a container. Having done that the property will always be rendered as an array. This the context we used (and its checked in [here](https://github.com/NuGet/NuGet.Services.Metadata/blob/master/src/Catalog/context/PackageDetails.json)).
+
+    {
+      "@context": {
+        "@vocab": "http://schema.nuget.org/schema#",
+        "catalog": "http://schema.nuget.org/catalog#",
+        "xsd": "http://www.w3.org/2001/XMLSchema#",
+        "dependencies" : { "@id" : "dependency", "@container" : "@set" },
+        "dependencyGroups" : { "@id" : "dependencyGroup", "@container" : "@set" },
+        "packageEntries": { "@id": "packageEntry", "@container": "@set" },
+        "supportedFrameworks": { "@id": "supportedFramework", "@container": "@set" },
+        "tags": { "@id": "tag", "@container": "@set" },
+        "published": { "@type": "xsd:dateTime" },
+        "created": { "@type": "xsd:dateTime" },
+        "lastEdited" : { "@type" : "xsd:dateTime" },
+        "catalog:commitTimeStamp" : { "@type" : "xsd:dateTime" }
+      }
+    }
+
 
 ## Note this XSLT Currently Doesn't Run in The Transformation Service
 
