@@ -56,11 +56,11 @@ And here is one of the specific areas the extension object is used:
 
 Hopefully it is clear that the aim here is to create normalized, consistent URIs from our sometimes inconsistent historical data.
 
-## URI Fragments for URIs within the Immediate Physical Document
+## Making use of URI Fragments
 
 We wanted to create absolute addresses that could be followed but when we wrote the XSLT we weren't exactly sure what that exact address would be so we parameterized the XSLT with a base address from which we constructed the URIs we were generating we also passed in a file extension. These are constant with values something like "http://api.nuget.org/v3" and ".json" for $base and $extension respectfully. More interesting is the use of URI fragments.  
 
-The JSON created with this XSLT represents a single physical document. The actual physical address of that document is the @id of the root object. This was a simplification and allows us to walk through all the data by clicking on links simply using a browser and a plugin that understands JSON documents. Consistent with this physical arrangement of the data we made all the URIs we generate for the various subordinate structures use fragments. In the JSON-LD model this are valid different URIs even if in the physical model of the Web they link back to the same document, in fact, that is exactly what we wanted. The challenge then became one of creating unique (and repeatable) URIs for the subordinate structures in the metadata that describes a package. This is done in the XSLT by appending to a $fragment variable as the recursive decent into the XML is done. In other words we create paths that correspond to the hierarchical nature of the XML and then we make those paths the fragment of the root node's URI. Actually simpler than it sounds. And when we need to disambiguate between children we managed to find a value in the XML that we could include in the fragment path.
+The JSON created with this XSLT represents a single physical document. The actual physical address of that document is the @id of the root object. This was a simplification and allows us to walk through all the data by clicking on links simply using a browser and a plugin that understands JSON documents. Consistent with this physical arrangement of the data we made all the URIs we generate for the various subordinate structures use fragments. If two URIs differ in their fragment they are different URIs, so we can use them to identify distinct entities, but they actually resolve to the same physical resource. HTML often makes heavy use of this with the anchor tag which given a URI with a fragment will jump the browser not just to that page but to the particular section of that page. We wanted exactly the same model in our JSON-LD (and one day we hope to have a client that understands exactly this behavior.) Here the challenge then became one of creating unique (and repeatable) URIs for the subordinate structures in the metadata that describes a package. This is done in our XSLT by appending to a $fragment variable as the recursive decent into the XML is done. In other words we create paths that correspond to the hierarchical nature of the XML and then we make those paths the fragment part of the root node's URI. Actually simpler than it sounds. And when we need to disambiguate between children we managed to find a value in the XML that we could include in the fragment path.
 
 The following snippet from the nuspec XSLT is illustrative of this approach:
 
@@ -87,7 +87,7 @@ The following snippet from the nuspec XSLT is illustrative of this approach:
           </xsl:attribute>
     ...
 
-Again most of the work we are doing is manufacturing URIs to label the concepts we care about in our data.
+Hopefully all this is illustrative of how most of the work we are doing is manufacturing URIs to consistently label the concepts we care about in our data.
 
 ## Is There an Even More Generic Approach?
 
