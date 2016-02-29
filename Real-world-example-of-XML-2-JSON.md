@@ -122,7 +122,7 @@ There are a few examples of declaring the container here: dependency, dependency
 
 Otherwise the @context is very straight forward. Declaring the @vocab makes all the property names short, and the moment we've done that the JavaScript programmer can use the languages dot-notation syntax to access properties. And finally we declare some types, in the JSON a field like "published" is really just a string but we want that to be consistently formatted and we sometimes deal with these in code so declaring the type removes any potential ambiguity.
 
-## Note this XSLT Currently Doesn't Run in The Transformation Service
+### Note this XSLT Currently Doesn't Run in The Transformation Service
 
 Note the XSLT we have been discussing here won't actually run in the transformation service because it requires certain parameters to be set by the host, not least of which is the extension. The solution might be to develop a set of extensions the transformation service always understands and make available to every XSLT; even despite being created for the specific purpose of translating nuspec XML the functions themselves look pretty generic.
 
