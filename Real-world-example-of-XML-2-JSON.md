@@ -32,7 +32,7 @@ Perhaps we should have parametrized this with the namespace we normalizing to, i
 
 This experience was illustrative: although its unlikely that you will come across a confusion exactly like this, you should expect to come across _something_ odd when you are dealing with historical data.
 
-## Using XSLT Extensions to Operate on Property Values
+## Using XSLT Extensions
 
 While XSLT is very good at dealing with the higher level structural transformation it can become a little awkward at dealing with individual fields. Regular imperative code is a far better tool. As it happened the implementation of XSLT used here allowed for adding extensions in code.
 
