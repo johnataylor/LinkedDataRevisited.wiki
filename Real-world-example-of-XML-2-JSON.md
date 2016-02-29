@@ -99,7 +99,7 @@ One possible approach we considered but didn't have time to experiment with was 
 
 Otherwise we were happy with the properties in the in XML just becoming the properties in the JSON. This is basically how the book example worked too. So as a default, basically take the namespace+name of the XML element and make that the namespace+name of the corresponding JSON-LD property.
 
-## Make Sure the JSON You Generate is Always Consistent
+## Consistency in the Generated JSON
 
 Finally we wanted consistency in the structure of the JSON we created. Unlike JSON and most modern programming languages, RDF doesn't have a very effective first class notion of collections. JSON-LD is a true RDF serialization, however, it does a little extra work to overcome this incompatibility. By default if a property in the RDF data set has just a single value the JSON-LD framed format will be a property on an object in the JSON. However, if there happened to be two or more values associated with that property (aka predicate) name then the JSON-LD processor would have given us an array in the JSON. Flipping between an object property with a simple value and an object property with an array would be very annoying to any JavaScript programmer who happened to be trying to work with this data. The solution is to _always_ force the creation of an array if we know the data _might_ generate an array. This is done in the @context. So along with declaring the namespaces and some types we also declare that a property will also be a container. Having done that the property will always be rendered as an array. This the context we used (and its checked in [here](https://github.com/NuGet/NuGet.Services.Metadata/blob/master/src/Catalog/context/PackageDetails.json)).
 
