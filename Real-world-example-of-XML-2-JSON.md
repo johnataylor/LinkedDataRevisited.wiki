@@ -124,7 +124,5 @@ Otherwise the @context is very straight forward. Declaring the @vocab makes all 
 
 ### Note this XSLT Currently Doesn't Run in The Transformation Service
 
-Note the XSLT we have been discussing here won't actually run in the transformation service because it requires certain parameters to be set by the host, not least of which is the extension. The solution might be to develop a set of extensions the transformation service always understands and make available to every XSLT; even despite being created for the specific purpose of translating nuspec XML the functions themselves look pretty generic.
-
-
+Note the XSLT we have been discussing here won't actually run in the transformation service because it requires certain parameters to be set by the host, not least of which is the extension. Perhaps the solution is to develop a set of extensions the transformation service always understands and make available to every XSLT.
  
