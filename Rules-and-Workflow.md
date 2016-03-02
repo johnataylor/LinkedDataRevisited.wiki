@@ -28,15 +28,16 @@ Hints on cURL. use -k on windows (I don't seem to need this on my Mac) and -X fo
 
 Here is my test flow:
 
-First I grab the definition/initial-instance:
+First grab the definition/initial-instance and events. Note the instance and the events are all graphs.
 
-    curl -o belseb.json https://gist.githubusercontent.com/johnataylor/ad7d21689b79a6134402/raw/4a3360b62a942060985c7b4c7eee7978a6
-e2afa2/BelleAndSebastian.json -k
+There are many ways to grab the data from the gist. For example, click on raw view and copy paste or cURL that URL. Note the gist raw view will be a link to the commit on that gist (gists are git repos.) You can alternatively clone the repo, if you prefer.
 
-There are of course lots of ways to just grab this file - I just happened to use cURL on this occasion.
+Now you can apply events to the instance and get pack its new state:
 
-And then I grab an event:
+    curl -X POST -F "file1=@belseb.json" -F "file2=@belleApproval.json" -F "file3=@sebastianApproval.json" http://transformwebapplication.azurewebsites.net/eval/942a0b28ddc493188ccd
 
-    curl -o bel.json https://gist.githubusercontent.com/johnataylor/ad7d21689b79a6134402/raw/7f6781a1770814de79e7f43bb6cb5c66b31a9
-0a2/BelleApproval.json -k
+You probably would only be applying one event at a time. And you would probably be saving the new state of the instance in a local file. Anyhow you can apply as many events at a time as you like, it makes no difference the state will naturally progress to the right place.
+
+
+
 
