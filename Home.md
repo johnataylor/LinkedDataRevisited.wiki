@@ -18,6 +18,8 @@ Welcome to the LinkedDataRevisited wiki!
 
 * _DRAFT_ [Rules and Workflow](/johnataylor/LinkedDataRevisited/wiki/Rules-and-Workflow)
 
+* _DRAFT_ [Schema](/johnataylor/LinkedDataRevisited/wiki/Schema)
+
 * [Architectural Considerations](/johnataylor/LinkedDataRevisited/wiki/Architectural-Considerations)
 
 * _DRAFT_ [Help With JSON-LD](/johnataylor/LinkedDataRevisited/wiki/Help-With-JSON-LD)
