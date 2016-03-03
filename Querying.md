@@ -80,13 +80,46 @@ would give us the names of the authors of the book titled "Transaction Processin
 
 As it turns out implementing this pattern matching query logic based on variable binding is relatively straight forward. Significantly easier than implementing a SQL query engine. Perhaps even simpler than implementing an XPath query engine: a little ironic given that what we have here is a graph query capability whereas the SQL and XPath queries are limited to a relational model and a tree structure respectfully.
 
-TODO:
+There is an excellent description of the motivation with code examples in Python in the book "Programming the Semantic Web" by Toby Segaran, Colin Evans and Jamie Taylor.
 
-* introduce the notion of query on a triple set - refer to O'Reilly book
+_TODO: refer to implementations similar to the Python code but in JavaScript and C#_
 
-* introduce C# implementation (and the JavaScript implementation if we can find it again!)
+SPARQL is a standard query language that works against triples sets. The basic query capability of SPARQL follows exactly the mechanism outlined above. In addition to matching graph patterns SPARQL also includes support for filtering according to expressions. SPARQL can return a tabular result set in a very similar manner to SQL, in fact it even attempts to mimic the syntax but perhaps more usefully it can also be told to construct another graph as the result. 
 
-* introduce SPARQL (and set up an endpoint where we can cURL some examples)
+Repeating the examples above using SPARQL syntax we have:
 
-* introduce the notion of a SPARQL CONSTRUCT statement where the result of the graph query is another graph (that can, naturally, be merged back into the original graph)
+    SELECT ?name
+    WHERE
+    {
+      ?book title "Transaction Processing: Concepts and Techniques" .
+      ?book author ?author .
+      ?author name ?name .
+    }
+
+SPARQL is a full featured query language, including much that would be familiar to a SQL programmer, for example, things like DISTINCT, GROUP BY etc. SPARQL also supports sub-selects, although in this case the SQL programmer needs to be very careful because the SPARQL semantics are very different: SPARQL queries are not set operations, they are pattern matches.
+
+As a general rule its a good idea to keep SPARQL queries small. Large SPARQL queries can get unwieldy and hard to tune. One of the nice things about SPARQL is that its relatively easy and fun to write (at least once you get past all those question marks!) However its also very easy to write very inefficient SPARQL. For example SPARQL includes a few nice shorthands for common situations, one of these is property paths, and another is OPTIONAL statements. A property path allows you to write patterns that specify a path along multiple nodes without having to declare a bunch of binding variables. For example the query above could have been written like this:
+
+    SELECT ?name
+    WHERE
+    {
+      ?book title "Transaction Processing: Concepts and Techniques" .
+      ?book author/name ?name .
+    }
+
+OPTIONAL is another handy feature that allows you to include some data if its there otherwise just return a result with the variable unbound. For example, imagine we optionally had title properties on some of our authors. Now a query that included the title might look like this:
+
+    SELECT ?title ?name
+    WHERE
+    {
+      ?book title "Transaction Processing: Concepts and Techniques" .
+      ?book author/name ?name .
+      OPTIONAL { ?book author/title ?title . }
+    }
+
+The problem is that this query is actually starting to get quite complex. The path basically hid an extra join and the OPTIONAL essentially hid an extra pattern with the result being a UNION of the two patterns. In this case we were fine, however, in an reasonable data set we might have had an extra couple of levels of nesting (so longer paths) and OPTIONAL clauses wrapping 10 or 20 properties. At this point the work we are actually asking the machine to do is getting quite significant.
+
+So although its very easy to write large SPARQL statements that start to resemble large SQL Stored Procedures they very rarely work as well. 
+
+_TODO: how to keep things simple: punt the problem out of query and into schema by inferring the relationships your queries are looking for_
 
