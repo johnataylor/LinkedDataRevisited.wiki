@@ -32,7 +32,7 @@ First grab the definition/initial-instance and events. Note the instance and the
 
 There are many ways to grab the data from the gist. For example, click on raw view and copy paste or cURL that URL. Note the gist raw view will be a link to the commit on that gist (gists are git repos.) You can alternatively clone the repo, if you prefer.
 
-Now you can apply events to the instance and get pack its new state:
+Now you can apply events to the instance and get back its new state:
 
     curl -X POST -F "file1=@belseb.json" -F "file2=@belleApproval.json" -F "file3=@sebastianApproval.json" http://transformwebapplication.azurewebsites.net/eval/942a0b28ddc493188ccd
 
